@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestor de Inventario</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <section id="acceso" class="acceso" hidden>
+    <form id="formAcceso" class="tarjeta">
+      <h1>Gestor de Inventario</h1>
+      <p id="textoAcceso"></p>
+      <label id="campoNombre">Nombre completo <input name="nombre" maxlength="100"></label>
+      <label>Usuario <input name="usuario" maxlength="50" required autocomplete="username"></label>
+      <label>Contraseña <input name="clave" type="password" required autocomplete="current-password"></label>
+      <button id="botonAcceso">Ingresar</button>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <header>
+      <strong>📦 Inventario</strong>
+      <nav>
+        <button data-vista="panel">Panel</button>
+        <button data-vista="productos">Productos</button>
+        <button data-vista="movimientos">Entradas y salidas</button>
+        <button data-vista="reportes">Reportes</button>
+        <button data-vista="usuarios" class="solo-admin">Usuarios</button>
+      </nav>
+      <span id="quien"></span>
+      <button id="salir">Salir</button>
+    </header>
+
+    <main>
+      <section id="panel" class="vista">
+        <h2>Panel</h2>
+        <div id="resumen" class="resumen"></div>
+        <h3>Productos con stock bajo</h3>
+        <div id="tablaBajos" class="tabla"></div>
+      </section>
+
+      <section id="productos" class="vista">
+        <h2>Productos</h2>
+        <form id="formProducto" class="tarjeta rejilla solo-admin">
+          <input type="hidden" name="id">
+          <label>Código <input name="codigo" maxlength="30" required></label>
+          <label>Nombre <input name="nombre" maxlength="120" required></label>
+          <label>Categoría <input name="categoria" maxlength="60"></label>
+          <label>Precio unitario <input name="precio" type="number" min="0" step="0.01" required></label>
+          <label>Stock inicial <input name="stock" type="number" min="0" value="0" required></label>
+          <label>Stock mínimo <input name="stock_minimo" type="number" min="0" value="0" required></label>
+          <div class="acciones">
+            <button>Guardar producto</button>
+            <button type="reset" class="secundario">Limpiar</button>
+          </div>
+        </form>
+        <input id="buscar" type="search" placeholder="Buscar por código, nombre o categoría…">
+        <div id="tablaProductos" class="tabla"></div>
+      </section>
+
+      <section id="movimientos" class="vista">
+        <h2>Entradas y salidas</h2>
+        <form id="formMovimiento" class="tarjeta rejilla">
+          <label>Producto <select name="producto_id" required></select></label>
+          <label>Tipo <select name="tipo"><option value="entrada">Entrada</option><option value="salida">Salida</option></select></label>
+          <label>Cantidad <input name="cantidad" type="number" min="1" required></label>
+          <label>Nota <input name="nota" maxlength="200" placeholder="Factura, proveedor, cliente…"></label>
+          <div class="acciones"><button>Registrar</button></div>
+        </form>
+        <h3>Últimos movimientos</h3>
+        <div id="tablaRecientes" class="tabla"></div>
+      </section>
+
+      <section id="reportes" class="vista">
+        <h2>Reportes</h2>
+        <form id="formReporte" class="tarjeta rejilla no-imprimir">
+          <label>Reporte
+            <select name="reporte">
+              <option value="inventario">Inventario valorizado</option>
+              <option value="bajos">Stock bajo</option>
+              <option value="movimientos">Movimientos</option>
+            </select>
+          </label>
+          <label>Desde <input name="desde" type="date"></label>
+          <label>Hasta <input name="hasta" type="date"></label>
+          <label>Tipo <select name="tipo"><option value="">Todos</option><option value="entrada">Entradas</option><option value="salida">Salidas</option></select></label>
+          <div class="acciones">
+            <button>Generar</button>
+            <button type="button" id="exportar" class="secundario">Exportar CSV</button>
+            <button type="button" id="imprimir" class="secundario">Imprimir / PDF</button>
+          </div>
+        </form>
+        <h3 id="tituloReporte"></h3>
+        <div id="tablaReporte" class="tabla"></div>
+        <p id="totalReporte"></p>
+      </section>
+
+      <section id="usuarios" class="vista">
+        <h2>Usuarios</h2>
+        <form id="formUsuario" class="tarjeta rejilla">
+          <input type="hidden" name="id">
+          <label>Nombre <input name="nombre" maxlength="100" required></label>
+          <label>Usuario <input name="usuario" maxlength="50" required autocomplete="off"></label>
+          <label>Contraseña <input name="clave" type="password" minlength="8" autocomplete="new-password" placeholder="Vacía = no cambiar"></label>
+          <label>Rol <select name="rol"><option value="operador">Operador</option><option value="admin">Administrador</option></select></label>
+          <label class="check"><input name="activo" type="checkbox" checked> Activo</label>
+          <div class="acciones">
+            <button>Guardar usuario</button>
+            <button type="reset" class="secundario">Limpiar</button>
+          </div>
+        </form>
+        <div id="tablaUsuarios" class="tabla"></div>
+      </section>
+    </main>
+  </div>
+  <div id="aviso" role="status" hidden></div>
+  <script src="js/demo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

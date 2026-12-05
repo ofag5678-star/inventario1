@@ -1,0 +1,38 @@
+CREATE DATABASE IF NOT EXISTS inventario_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE inventario_db;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  usuario VARCHAR(50) NOT NULL UNIQUE,
+  clave VARCHAR(255) NOT NULL,
+  rol ENUM('admin','operador') NOT NULL DEFAULT 'operador',
+  activo TINYINT(1) NOT NULL DEFAULT 1,
+  creado TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS productos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  codigo VARCHAR(30) NOT NULL UNIQUE,
+  nombre VARCHAR(120) NOT NULL,
+  categoria VARCHAR(60) NOT NULL DEFAULT '',
+  precio DECIMAL(12,2) NOT NULL DEFAULT 0,
+  stock INT NOT NULL DEFAULT 0,
+  stock_minimo INT NOT NULL DEFAULT 0,
+  activo TINYINT(1) NOT NULL DEFAULT 1,
+  creado TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS movimientos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  producto_id INT NOT NULL,
+  usuario_id INT NOT NULL,
+  tipo ENUM('entrada','salida') NOT NULL,
+  cantidad INT NOT NULL,
+  stock_resultante INT NOT NULL,
+  nota VARCHAR(200) NOT NULL DEFAULT '',
+  fecha DATETIME NOT NULL,
+  FOREIGN KEY (producto_id) REFERENCES productos(id),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
+  INDEX (fecha)
+) ENGINE=InnoDB;
